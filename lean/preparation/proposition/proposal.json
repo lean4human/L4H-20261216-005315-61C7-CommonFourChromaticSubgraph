@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Given any two simple graphs $G_1$ and $G_2$",
+      "id": "input-graphs",
+      "lean_fragment": "∀ (V₁ V₂ : Type) (G₁ : SimpleGraph V₁) (G₂ : SimpleGraph V₂),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\chi$ is the least cardinality of a colour set admitting a proper vertex colouring, and $\\aleph_1$ is the first uncountable cardinal.",
+      "id": "chromatic-cardinal",
+      "lean_fragment": "let Colors := Quotient.out (ℵ₁ : Cardinal.{0})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "满足 $\\chi(G_1)=\\chi(G_2)=\\aleph_1$ 的简单图 $G_1$ 和 $G_2$",
+      "id": "exact-input-colors",
+      "lean_fragment": "(Nonempty (G₁.Coloring Colors) ∧ ¬ Nonempty (G₁.Coloring ℕ)) →\n    (Nonempty (G₂.Coloring Colors) ∧ ¬ Nonempty (G₂.Coloring ℕ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must there be a simple graph $H$",
+      "id": "witness-graph",
+      "lean_fragment": "∃ (W : Type) (H : SimpleGraph W),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "一个满足 $\\chi(H)=4$ 的简单图 $H$",
+      "id": "exactly-four",
+      "lean_fragment": "H.Colorable 4 ∧ ¬ H.Colorable 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "两个副本各由一个单射图同态 $f_i\\colon V(H)\\to V(G_i)$ 给出，其中 $i\\in\\{1,2\\}$。两次嵌入可独立选取。映射须保留边，宿主图在副本顶点之间可以有额外的边。",
+      "id": "common-copies",
+      "lean_fragment": "H ⊑ G₁ ∧ H ⊑ G₂",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-82d6e5526e5fc3803bfbd6b9321ed3b0ad573c87",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition formalizes the two-graph question. It expresses the exact chromatic number of each input and of the witness by coloring bounds, and represents a copy of the same witness in each input by an independent injective, edge-preserving map.",
+      "credit": "Paul Erdős posed the question in the first sentence of Problem 4 on printed page 224 of his 1987 paper and revisited it for graphs of uncountable chromatic number in Problem 7 of his 1995 paper. Erdős, Hajnal and Shelah proved the odd-cycle theorem. Chris Lambie-Hanson proved that the smallest four-chromatic subgraph of an aleph-one-chromatic graph can be arbitrarily large. Theorem A of arXiv:1902.08177v2 is stated on page 2 and proved in Section 4.",
+      "motivation": "Any two graphs of uncountable chromatic number contain a common sufficiently long odd cycle, which needs three colors. The question asks whether two graphs of chromatic number exactly aleph-one must also share a subgraph that needs four colors.",
+      "statement": "Given any two simple graphs $G_1$ and $G_2$ with $\\chi(G_1)=\\chi(G_2)=\\aleph_1$, must there be a simple graph $H$ with $\\chi(H)=4$ that occurs as a subgraph of both $G_1$ and $G_2$?",
+      "title": "Erdős Problem 62 on a common four-chromatic subgraph"
+    },
+    "zh": {
+      "contribution": "Lean 命题用可染与不可染条件刻画两张输入图和见证图的确切色数，再用两个独立选择的保边单射表示同一个见证图在两张输入图中的副本。",
+      "credit": "Paul Erdős 在 1987 年论文印刷第 224 页第 4 问首句提出此问，1995 年论文第 7 问用不可数色数重述。Erdős、Hajnal 与 Shelah 证明了奇圈定理。Chris Lambie-Hanson 证明了第一不可数色数图中最小的四色子图可以任意大。arXiv:1902.08177v2 的定理 A 在第 2 页陈述，证明见第 4 节。",
+      "motivation": "任意两张不可数色数图都有一条足够长的共同奇圈，其色数为三。这道题问两张色数恰为第一不可数基数的图是否一定也有一个色数恰为四的公共子图。",
+      "statement": "对任意两个满足 $\\chi(G_1)=\\chi(G_2)=\\aleph_1$ 的简单图 $G_1$ 和 $G_2$，是否一定存在一个满足 $\\chi(H)=4$ 的简单图 $H$，使得 $G_1$ 和 $G_2$ 都含有 $H$ 的一个子图副本？",
+      "title": "埃尔德什第 62 题：两个色数为第一不可数基数的图的公共四色子图"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-005315-61C7-CommonFourChromaticSubgraph",
+  "review_scope": {
+    "boundary_cases": "空图、可数顶点图及可数染色的不可数图都不符合输入前提。至多三色的图以及至少五色的图都无法满足见证的两个染色条件。宿主能在像顶点间增加边，因此带弦的奇圈仍给出普通子图副本。若有无限四色见证，紧致性还能从中提取有限非三可染子图，限制原四色染色及两个副本后仍得到四色见证。",
+    "correspondence": {
+      "conclusion": "同一个 H 用 Fin 4 可染而用 Fin 3 不可染，所以 χ(H)=4。每个包含条件给出 H 到一个宿主图的保边单射，两份映射的取值之间无额外关系。",
+      "correspondence": "依次取任意 V₁、V₂、G₁、G₂，应用两条分别对应 χ(Gᵢ)=ℵ₁ 的前提，再取一对特定的 W 与 H。四色见证从属这一对输入，两个包含关系共享 H。两种语言与 Lean 采用相同的量词次序和肯定方向。",
+      "definitions": "SimpleGraph 是无环无向图。χ 是正常顶点染色所需颜色集的最小基数。ℵ₁ 是 ℵ₀ 的后继基数。子图副本由保边单射给出，图的边集可在其像顶点之间少于宿主图的边集。",
+      "hypotheses": "对每个 i，存在从 Gᵢ 到以 ℵ₁ 个颜色为顶点的完全图的同态给出上界。排除自然数着色给出 χ(Gᵢ)>ℵ₀，结合后继基数关系得到 χ(Gᵢ)=ℵ₁。反向用最小染色沿等势颜色集重标，并由色数排除自然数着色。",
+      "reviewer": "site-review-53AFrmv5oIhRr3Ay5VLeLQiLIsia8KycpfksI3F8dLo",
+      "scope": "范围固定在 1987 年第 4 问首句。紧随其后的公共 ℵ₀ 色数、可数个两两无公共四色子图的图、有限图族及充分大围长的普遍包含有各自的量词。1995 年第 7 问对任意不可数色数作重述。奇圈定理和最小子图增长定理为背景结果。",
+      "source_statement": "1987 年 Contemporary Mathematics 第 65 卷第 224 页（PDF 第 2 页）第 4 问首句问任意一对色数为 ℵ₁ 的图是否具有共同的四色子图。英中题面均把原问写成对每一对输入的存在性问题。原刊引文见 https://users.renyi.hu/~p_erdos/1987-28.pdf#page=2"
+    },
+    "dependencies": "目标只 import Mathlib。按固定题仓 lean/targets.json 所列 Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 核对 Cardinal.mk_out、Cardinal.lt_aleph_one_iff、SimpleGraph.Coloring、SimpleGraph.Colorable、SimpleGraph.Copy 与 IsContained。四色有限提取依赖经典图染色紧致性，仅用于解释见证范围。目标的声明直接使用可染性和副本定义。",
+    "domains": "V₁、V₂、W 都是 Type（Type 0），三者在同一宇宙内可各自取值。色数条件约束颜色集合的最小基数，宿主顶点数可大于 ℵ₁。H 的顶点集无需预先指定或带 Finite 实例。",
+    "nonvacuity": "取顶点集有基数 ℵ₁ 的完全图，每个正常染色都必须单射，恒等染色给出 ℵ₁ 上界。两张这种完全图同时满足前提，任选四个顶点分别产生同一 K₄ 的两个副本。固定声明本身仍需覆盖所有合格的输入图对。",
+    "preparer": "site-publication-82d6e5526e5fc3803bfbd6b9321ed3b0ad573c87",
+    "reviewer": "site-review-53AFrmv5oIhRr3Ay5VLeLQiLIsia8KycpfksI3F8dLo",
+    "source_sha256": "95bc0a2c65437852b9a75ef71b43742db271de30027a6f11a516df1aa031da16",
+    "target_digest": "02ad42c34ca91e319dc25e9af035c93be230cf00098b5a9f56ec73f3b4d94e55"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some problems on finite and infinite graphs (1987), Problem 4, first sentence, printed page 224 (PDF page 2).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question in the cited 1987 paper and revisited it for uncountably chromatic graphs in 1995. Erdős, Hajnal and Shelah proved the odd-cycle theorem, which gives a common three-chromatic subgraph. Lambie-Hanson showed that arbitrarily many vertices can be required for a four-chromatic subgraph of a single graph.",
+    "revision": "82d6e5526e5fc3803bfbd6b9321ed3b0ad573c87",
+    "sha256": "95bc0a2c65437852b9a75ef71b43742db271de30027a6f11a516df1aa031da16"
+  },
+  "source_digest": "95bc0a2c65437852b9a75ef71b43742db271de30027a6f11a516df1aa031da16",
+  "sources": {
+    "README.md": {
+      "sha256": "95bc0a2c65437852b9a75ef71b43742db271de30027a6f11a516df1aa031da16"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Cardinal SimpleGraph\n\n/-- Erdős, Some problems on finite and infinite graphs (1987), p. 224, Problem 4,\nfirst question. The two copies of the common graph are chosen independently. -/\ndef wishpool_target_prop : Prop :=\n  let Colors := Quotient.out (ℵ₁ : Cardinal.{0})\n  ∀ (V₁ V₂ : Type) (G₁ : SimpleGraph V₁) (G₂ : SimpleGraph V₂),\n    (Nonempty (G₁.Coloring Colors) ∧ ¬ Nonempty (G₁.Coloring ℕ)) →\n    (Nonempty (G₂.Coloring Colors) ∧ ¬ Nonempty (G₂.Coloring ℕ)) →\n    ∃ (W : Type) (H : SimpleGraph W),\n      H.Colorable 4 ∧ ¬ H.Colorable 3 ∧ H ⊑ G₁ ∧ H ⊑ G₂\n",
+    "state": "preparing",
+    "target_digest": "02ad42c34ca91e319dc25e9af035c93be230cf00098b5a9f56ec73f3b4d94e55"
+  },
+  "target_id": "proposition"
+}
