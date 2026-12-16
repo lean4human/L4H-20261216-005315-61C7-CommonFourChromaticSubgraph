@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-005315-61C7-CommonFourChromaticSubgraph",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "02ad42c34ca91e319dc25e9af035c93be230cf00098b5a9f56ec73f3b4d94e55",
+      "source": {
+        "revision": "a0b5f25d7b590e323c0f11cae3e0dbfe52dc6e16",
+        "path": "README.md",
+        "sha256": "0eda0c836c9782693db70d3d8bae330593060c4e3d5eb0921e94c076f8318517",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some problems on finite and infinite graphs (1987), Problem 4, first sentence, printed page 224 (PDF page 2).",
+        "prior_credit": "Paul Erdős posed the question in the cited 1987 paper and revisited it for uncountably chromatic graphs in 1995. Erdős, Hajnal and Shelah proved the odd-cycle theorem, which gives a common three-chromatic subgraph. Lambie-Hanson showed that arbitrarily many vertices can be required for a four-chromatic subgraph of a single graph."
+      },
+      "reading": {
+        "en": {
+          "statement": "Given any two simple graphs $G_1$ and $G_2$ with $\\chi(G_1)=\\chi(G_2)=\\aleph_1$, must there be a simple graph $H$ with $\\chi(H)=4$ that occurs as a subgraph of both $G_1$ and $G_2$?",
+          "title": "Erdős Problem 62 on a common four-chromatic subgraph",
+          "value": "The proposition fixes the exact chromatic numbers and makes the two edge-preserving copies of the same witness explicit."
+        },
+        "zh": {
+          "statement": "对任意两个满足 $\\chi(G_1)=\\chi(G_2)=\\aleph_1$ 的简单图 $G_1$ 和 $G_2$，是否一定存在一个满足 $\\chi(H)=4$ 的简单图 $H$，使得 $G_1$ 和 $G_2$ 都含有 $H$ 的一个子图副本？",
+          "title": "埃尔德什第 62 题：两个色数为第一不可数基数的图的公共四色子图",
+          "value": "该命题固定输入图和公共子图的确切色数，并明确同一个见证图在两张图中各自具有一个保边的单射副本。"
+        }
+      }
+    }
+  }
 }
