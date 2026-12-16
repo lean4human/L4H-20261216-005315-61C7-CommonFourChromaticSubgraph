@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "取互不相交的两份顶点标签仍属于值域。把带一条孤立边的可数图作为任一输入时，色数前提会排除它。",
+      "clause": "input-graphs",
+      "conclusion": "对已取定的一对合格图必须给出同一张图的两个副本。交换宿主后可以交换副本来满足同一目标。",
+      "definitions": "SimpleGraph V 由 V 上的对称无自环邻接关系给出。两处不同的类型绑定能表达不同顶点域。",
+      "dependencies": "依赖 SimpleGraph 的顶点类型参数和对称、无自环字段。图的同构可以搬运染色，故换顶点名保持前提。",
+      "hypotheses": "H 的存在只在两张图各自满足色数前提时要求，V₁ 与 V₂ 的全称量词本身不带边数或大小条件。",
+      "nonvacuity": "把同一个 ℵ₁ 大小的完全图置于两份不相交的等势顶点集，仍可同时给出两条正确的色数前提。",
+      "quantifiers": "对 V₁、V₂ 和依附于各自顶点类型的 G₁、G₂ 分别作全称量化，图对可任意换序且可重复。",
+      "scope_and_credit": "保留 Erdős 1987 年首句的双图范围，原文后面的任意有限图族引入了对图族大小的额外量化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无边非空图只需一个颜色。有边图的相邻端点无法同染一色。这两类例子说明定义针对边端点和颜色量，不依赖对颜色命名。",
+      "clause": "chromatic-cardinal",
+      "conclusion": "Cardinal.mk_out 还原 Colors 的基数 ℵ₁。选择哪个等势类型作代表不会改变两条输入假设或四色结论的含义。",
+      "definitions": "正常着色把每条边的两端送到不同颜色，因此可表示为到颜色集上的完全图的图同态。基数取商的代表类型只固定颜色集合。",
+      "dependencies": "依赖 Cardinal.mk_out 和 Coloring 是到完全图的 Hom。注入重标保留颜色不等式，足以比较不同颜色集合的可染性。",
+      "hypotheses": "若颜色类型 A 与 B 等势，A 上的着色沿双射传到 B，B 上着色也可沿逆双射传回。两图可共用同一基数的代表类型。",
+      "nonvacuity": "在 Colors 上取完全图，恒等函数是正常染色。任何同态到另一个完全图都保持所有不同顶点间的边，故其函数一定单射。",
+      "quantifiers": "颜色类型 Colors 在两张图量化之前固定。对于各自给定的图，着色函数仍各自局部存在。",
+      "scope_and_credit": "颜色集大小的解释适用于 Erdős 原刊的 ℵ₁-chromatic。固定代表类型是形式化的实现方式，不提供额外关于宿主的基数假设。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "可数无限完全图有 ℕ 着色，因而落在下端之外。基数 ℵ₂ 的完全图需要 ℵ₂ 个颜色，因而落在上端之外。",
+      "clause": "exact-input-colors",
+      "conclusion": "把两个有序蕴含的前提分别交给 G₁ 与 G₂，可推出对这一对输入的存在结论。例如第二张图只有一条边时，缺少第二项前提会把一个显然没有四色见证的图对误纳入。",
+      "definitions": "Nonempty 断言着色类型有元素。以至多可数个颜色着色等价于用 ℕ 着色，因为任意至多可数的颜色集可单射到 ℕ。",
+      "dependencies": "依赖 Cardinal.lt_aleph_one_iff 和自然数基数为 ℵ₀。着色可沿注入复合是两端不等式与可染性的桥梁。",
+      "hypotheses": "第一合取给 χ≤ℵ₁。第二合取给 χ>ℵ₀。由于小于 ℵ₁ 的基数都至多是 ℵ₀，两项合取精确等价于 χ=ℵ₁。",
+      "nonvacuity": "向 ℵ₁ 完全图加入任意多孤立顶点，可用一个现有颜色着色这些孤点，并保留完全图给出的不可数色数下界。",
+      "quantifiers": "对每个 i 断言存在一个以 Colors 为颜色集的着色，并排除任何以 ℕ 为颜色集的着色。各图使用自己的函数。",
+      "scope_and_credit": "1987 年首句明写 ℵ₁。Erdős 1995 年第 7 问使用不可数色数，其可量化的输入还包括大于 ℵ₁ 的色数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 G₁=G₂ 时，可从非三可染性经紧致性找到有限非三可染子图，再取顶点数最少者。删除任一顶点后至多三色，给该顶点一个新色即得四色。",
+      "clause": "witness-graph",
+      "conclusion": "存在量词的同一个 H 同时进入两个包含断言。分别为两张输入图提供不同的四色子图，只能建立逐图存在，仍需证明有共同形状。",
+      "definitions": "H 是 W 上的简单图。W 提供抽象的顶点标签，由后续的单射将其分别放进两个宿主。",
+      "dependencies": "抽象顶点域与独立副本依赖 SimpleGraph 和 Copy。对角例子中的有限性推导另用 de Bruijn–Erdős 染色紧致性。",
+      "hypotheses": "对 W 没有给定顶点数、围长或连通度条件。进入存在量词之前的两个输入假设只约束 G₁ 和 G₂ 的色数。",
+      "nonvacuity": "若两个宿主都是 ℵ₁ 完全图，可以选择 W=Fin 4 且 H 为完全图，再选两个四元素子集实现结论。",
+      "quantifiers": "W 和 H 的存在量词放在两张宿主图和两条输入前提之后，所以见证可以随整对输入变化。两个副本在此见证确定之后取用。",
+      "scope_and_credit": "Erdős 的同一个见证可随两图而定。Lambie-Hanson 定理 A 可以令单图最小四色子图超过给定大小，因而排除对所有输入图对统一指定一个有限见证大小。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "奇圈能三染而不能二染，因此在三色排除处失败。K₅ 的五个顶点两两相邻，因此在四色上界处失败。",
+      "clause": "exactly-four",
+      "conclusion": "四色上界和三色排除在有限基数次序中合起来恰给 χ(H)=4。任意恰为四色的图都给出 Fin 4 着色，Fin 3 着色会与最小性矛盾。",
+      "definitions": "Colorable n 定义为存在 Fin n 着色，实际使用颜色可少于 n。将 Fin m 单射到 Fin n 可把 m≤n 的任意染色重标为 n 色着色。",
+      "dependencies": "SimpleGraph.Colorable、Fin 的有限基数和正常染色重标给出精确的等价。用最少颜色度量图的色数与具体颜色标签无关。",
+      "hypotheses": "输入的不可数色数只在各自宿主中排除三色，仍需对共同的 H 证明四色上界和三色排除。H 的两条着色条件始终同时要求。",
+      "nonvacuity": "K₄ 可以每个顶点给不同颜色而用四色染色。四个两两相邻的顶点无法单射到三个颜色，所以它满足两项。",
+      "quantifiers": "对已经取定的 H 断言某个 Fin 4 着色存在，并排除一切 Fin 3 着色。两个条件核对同一张图的色数。",
+      "scope_and_credit": "四色结论来自 Erdős 1987 年首句。Erdős、Hajnal 与 Shelah 的定理 3 允许两张图取同一充分长奇圈，其色数恰为三。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取四顶点路径与四顶点完全图，路径边可全部映入但额外宿主边仍存在。空定义域虽总有副本，空图会被三色排除条件淘汰。",
+      "clause": "common-copies",
+      "conclusion": "同一个 H 可在两个不同顶点集的宿主中分别实现，反过来两个普通子图同构可与各宿主的包含映射复合，给出所需的两个 Copy。",
+      "definitions": "Copy 的底层 Hom 把边保留下来，injective 字段保证不同顶点的像不同。选取像顶点和像边即可得到一个与 H 同构的普通子图。",
+      "dependencies": "依赖 SimpleGraph.IsContained 展开为 Nonempty (Copy H Gᵢ)，以及 Copy.toHom 和 injective 字段。普通子图映入宿主要保持邻接。",
+      "hypotheses": "这两个映射只须保边并单射。宿主 Gᵢ 的色数前提作为全图条件，不限制某个副本的像顶点上还有哪些宿主边。",
+      "nonvacuity": "两张 ℵ₁ 完全图各选四个不同顶点，分别形成从同一个 K₄ 的保边单射，映射像的顶点标签可以完全不同。",
+      "quantifiers": "固定 W、H 后，H ⊑ G₁ 与 H ⊑ G₂ 各自存在一个 Copy。两个存在量词可分别选择映射，均以同一个 H 为定义域。",
+      "scope_and_credit": "按照 1987 年首句理解共同子图。诱导嵌入还须反映邻接，同一顶点标签则会要求共享顶点域，原问的普通副本都不带这些附加要求。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dc5c10fc7fa3d57f1b0a7fcdab07e7a3ef747da113bd04fcc485901fe75b3c44",
+  "repository": "lean4human/L4H-20261216-005315-61C7-CommonFourChromaticSubgraph",
+  "reviewer_operation": "site-review-53AFrmv5oIhRr3Ay5VLeLQiLIsia8KycpfksI3F8dLo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 224 页第 4 问首句为 “Is it true that if G₁ and G₂ are ℵ₁-chromatic graphs then they have a common 4-chromatic subgraph?”。双语题面和假设合起来覆盖两张任取的简单图、恰为 ℵ₁ 的两条输入约束、在取定输入后存在的同一张简单图、恰为四的色数，以及两个独立的普通子图副本。原刊首句问号之后另有公共 ℵ₀ 色数、可数反例族、有限图族与大围长变体，均超出该首句定位。1995 年重述、1974 年奇圈定理和 Lambie-Hanson v2 定理 A 属于研究背景。对 Lambie-Hanson 定理取 f(4)>N 可得到一张色数为 ℵ₁ 且无至多 N 个顶点的四色子图的图。把该图取作两个输入即排除统一见证大小，经典染色紧致性仍保证这对相同的输入有一个共同的有限四色子图。原题仍问任意两张合格宿主是否都能得到同一个四色见证。",
+  "source_digest": "95bc0a2c65437852b9a75ef71b43742db271de30027a6f11a516df1aa031da16",
+  "target_id": "proposition"
+}
