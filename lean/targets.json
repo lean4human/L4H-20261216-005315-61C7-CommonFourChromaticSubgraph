@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "02ad42c34ca91e319dc25e9af035c93be230cf00098b5a9f56ec73f3b4d94e55",
-      "source": {
-        "revision": "82d6e5526e5fc3803bfbd6b9321ed3b0ad573c87",
-        "path": "README.md",
-        "sha256": "95bc0a2c65437852b9a75ef71b43742db271de30027a6f11a516df1aa031da16",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Some problems on finite and infinite graphs (1987), Problem 4, first sentence, printed page 224 (PDF page 2).",
-        "prior_credit": "Paul Erdős posed the question in the cited 1987 paper and revisited it for uncountably chromatic graphs in 1995. Erdős, Hajnal and Shelah proved the odd-cycle theorem, which gives a common three-chromatic subgraph. Lambie-Hanson showed that arbitrarily many vertices can be required for a four-chromatic subgraph of a single graph."
-      },
       "reading": {
         "en": {
           "statement": "Given any two simple graphs $G_1$ and $G_2$ with $\\chi(G_1)=\\chi(G_2)=\\aleph_1$, must there be a simple graph $H$ with $\\chi(H)=4$ that occurs as a subgraph of both $G_1$ and $G_2$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什第 62 题：两个色数为第一不可数基数的图的公共四色子图",
           "value": "该命题固定输入图和公共子图的确切色数，并明确同一个见证图在两张图中各自具有一个保边的单射副本。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空图、可数顶点图及可数染色的不可数图都不符合输入前提。至多三色的图以及至少五色的图都无法满足见证的两个染色条件。宿主能在像顶点间增加边，因此带弦的奇圈仍给出普通子图副本。若有无限四色见证，紧致性还能从中提取有限非三可染子图，限制原四色染色及两个副本后仍得到四色见证。",
+        "correspondence": {
+          "conclusion": "同一个 H 用 Fin 4 可染而用 Fin 3 不可染，所以 χ(H)=4。每个包含条件给出 H 到一个宿主图的保边单射，两份映射的取值之间无额外关系。",
+          "correspondence": "依次取任意 V₁、V₂、G₁、G₂，应用两条分别对应 χ(Gᵢ)=ℵ₁ 的前提，再取一对特定的 W 与 H。四色见证从属这一对输入，两个包含关系共享 H。两种语言与 Lean 采用相同的量词次序和肯定方向。",
+          "definitions": "SimpleGraph 是无环无向图。χ 是正常顶点染色所需颜色集的最小基数。ℵ₁ 是 ℵ₀ 的后继基数。子图副本由保边单射给出，图的边集可在其像顶点之间少于宿主图的边集。",
+          "hypotheses": "对每个 i，存在从 Gᵢ 到以 ℵ₁ 个颜色为顶点的完全图的同态给出上界。排除自然数着色给出 χ(Gᵢ)>ℵ₀，结合后继基数关系得到 χ(Gᵢ)=ℵ₁。反向用最小染色沿等势颜色集重标，并由色数排除自然数着色。",
+          "reviewer": "site-review-53AFrmv5oIhRr3Ay5VLeLQiLIsia8KycpfksI3F8dLo",
+          "scope": "范围固定在 1987 年第 4 问首句。紧随其后的公共 ℵ₀ 色数、可数个两两无公共四色子图的图、有限图族及充分大围长的普遍包含有各自的量词。1995 年第 7 问对任意不可数色数作重述。奇圈定理和最小子图增长定理为背景结果。",
+          "source_statement": "1987 年 Contemporary Mathematics 第 65 卷第 224 页（PDF 第 2 页）第 4 问首句问任意一对色数为 ℵ₁ 的图是否具有共同的四色子图。英中题面均把原问写成对每一对输入的存在性问题。原刊引文见 https://users.renyi.hu/~p_erdos/1987-28.pdf#page=2"
+        },
+        "dependencies": "目标只 import Mathlib。按固定题仓 lean/targets.json 所列 Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 核对 Cardinal.mk_out、Cardinal.lt_aleph_one_iff、SimpleGraph.Coloring、SimpleGraph.Colorable、SimpleGraph.Copy 与 IsContained。四色有限提取依赖经典图染色紧致性，仅用于解释见证范围。目标的声明直接使用可染性和副本定义。",
+        "domains": "V₁、V₂、W 都是 Type（Type 0），三者在同一宇宙内可各自取值。色数条件约束颜色集合的最小基数，宿主顶点数可大于 ℵ₁。H 的顶点集无需预先指定或带 Finite 实例。",
+        "evidence": {
+          "audit_sha256": "f6b9d57850a359fbd6d9812e866adf20d06a58e14764568b6df63d20d8ca956c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dc5c10fc7fa3d57f1b0a7fcdab07e7a3ef747da113bd04fcc485901fe75b3c44"
+        },
+        "nonvacuity": "取顶点集有基数 ℵ₁ 的完全图，每个正常染色都必须单射，恒等染色给出 ℵ₁ 上界。两张这种完全图同时满足前提，任选四个顶点分别产生同一 K₄ 的两个副本。固定声明本身仍需覆盖所有合格的输入图对。",
+        "preparer": "site-publication-82d6e5526e5fc3803bfbd6b9321ed3b0ad573c87",
+        "reviewer": "site-review-53AFrmv5oIhRr3Ay5VLeLQiLIsia8KycpfksI3F8dLo",
+        "source_sha256": "95bc0a2c65437852b9a75ef71b43742db271de30027a6f11a516df1aa031da16",
+        "target_digest": "02ad42c34ca91e319dc25e9af035c93be230cf00098b5a9f56ec73f3b4d94e55"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some problems on finite and infinite graphs (1987), Problem 4, first sentence, printed page 224 (PDF page 2).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the question in the cited 1987 paper and revisited it for uncountably chromatic graphs in 1995. Erdős, Hajnal and Shelah proved the odd-cycle theorem, which gives a common three-chromatic subgraph. Lambie-Hanson showed that arbitrarily many vertices can be required for a four-chromatic subgraph of a single graph.",
+        "revision": "82d6e5526e5fc3803bfbd6b9321ed3b0ad573c87",
+        "sha256": "95bc0a2c65437852b9a75ef71b43742db271de30027a6f11a516df1aa031da16"
+      },
+      "state": "ready",
+      "target_digest": "02ad42c34ca91e319dc25e9af035c93be230cf00098b5a9f56ec73f3b4d94e55"
     }
   }
 }
